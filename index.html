@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>베리 선택</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #fff7f8;
+      color: #342b30;
+      font-family: Arial, "Malgun Gothic", sans-serif;
+    }
+
+    .selector {
+      width: min(380px, 100%);
+      padding: 24px;
+      border: 1px solid #f0dce1;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgb(75 39 52 / 8%);
+    }
+
+    .selector-title {
+      margin: 0 0 18px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid #f0dce1;
+      border-radius: 10px;
+      color: #342b30;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .options label:hover {
+      border-color: #e7a9b8;
+      background: #fff7f8;
+    }
+
+    .options input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #d45e7d;
+      cursor: pointer;
+    }
+
+    .options input:focus-visible {
+      outline: 3px solid #ef9caf;
+      outline-offset: 3px;
+    }
+
+    .options input:checked + span {
+      color: #a63c5c;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="selector">
+    <h1 class="selector-title">베리 종류 선택</h1>
+    <ul class="options" aria-label="베리 종류">
+      <li>
+        <label for="strawberry">
+          <input type="checkbox" id="strawberry">
+          <span>스트로베리</span>
+        </label>
+      </li>
+      <li>
+        <label for="raspberry">
+          <input type="checkbox" id="raspberry">
+          <span>라즈베리</span>
+        </label>
+      </li>
+      <li>
+        <label for="blueberry">
+          <input type="checkbox" id="blueberry">
+          <span>블루베리</span>
+        </label>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

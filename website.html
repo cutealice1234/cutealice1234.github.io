@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>베리 선택</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: light;
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      color: #382d31;
+      background: #fffaf5;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgb(255 221 225 / 55%), transparent 28%),
+        radial-gradient(ellipse at 90% 82%, rgb(224 232 255 / 65%), transparent 30%),
+        #fffaf5;
+    }
+
+    .page {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #c85c70;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 46px);
+      letter-spacing: -0.06em;
+      text-align: center;
+    }
+
+    .intro {
+      margin: 12px 0 34px;
+      color: #82777a;
+      font-size: 15px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .berry-form {
+      padding: clamp(18px, 4vw, 34px);
+      border: 1px solid #f1e5df;
+      border-radius: 28px;
+      background: rgb(255 255 255 / 88%);
+      box-shadow: 0 20px 60px rgb(89 54 54 / 9%);
+    }
+
+    .berry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .berry-option {
+      position: relative;
+      display: flex;
+      min-height: 245px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px 16px 20px;
+      border: 2px solid transparent;
+      border-radius: 22px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .berry-option:hover {
+      transform: translateY(-4px);
+    }
+
+    .berry-option:has(input:checked) {
+      border-color: var(--berry-color);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--berry-color), transparent 82%);
+    }
+
+    .strawberry {
+      --berry-color: #df536a;
+      background: #fff0ef;
+    }
+
+    .raspberry {
+      --berry-color: #bf4b76;
+      background: #fff0f5;
+    }
+
+    .blueberry {
+      --berry-color: #536cb2;
+      background: #eff2ff;
+    }
+
+    .berry-option input {
+      position: absolute;
+      z-index: 1;
+      top: 16px;
+      right: 16px;
+      width: 23px;
+      height: 23px;
+      margin: 0;
+      accent-color: var(--berry-color);
+      cursor: pointer;
+    }
+
+    .berry-option input:focus-visible {
+      outline: 3px solid var(--berry-color);
+      outline-offset: 3px;
+    }
+
+    .berry-art {
+      width: 122px;
+      height: 122px;
+      margin-bottom: 12px;
+      overflow: visible;
+      transition: transform 160ms ease;
+    }
+
+    .berry-option:hover .berry-art {
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .berry-name {
+      color: #382d31;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .berry-english {
+      margin-top: 4px;
+      color: #8e8084;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .find-button {
+      display: flex;
+      width: min(300px, 100%);
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px auto 0;
+      border: 0;
+      border-radius: 999px;
+      background: #d9516b;
+      box-shadow: 0 8px 18px rgb(217 81 107 / 24%);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .find-button:hover {
+      transform: translateY(-2px);
+      background: #c9435d;
+    }
+
+    .find-button:focus-visible {
+      outline: 3px solid #f0a4b1;
+      outline-offset: 4px;
+    }
+
+    .find-button::after {
+      content: "→";
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .note {
+      margin: 16px 0 0;
+      color: #9a8f92;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 32px 16px;
+      }
+
+      .intro {
+        margin-bottom: 24px;
+      }
+
+      .berry-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .berry-option {
+        min-height: 170px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">Berry picker</p>
+    <h1>당신이 원하는 베리는?</h1>
+    <p class="intro">마음에 드는 베리를 골라보세요.<br>여러 가지를 함께 선택해도 좋아요.</p>
+
+    <form class="berry-form" action="https://www.google.com/search" method="get" target="_blank">
+      <input type="hidden" name="tbm" value="isch">
+      <div class="berry-grid">
+        <label class="berry-option strawberry">
+          <input type="checkbox" name="q" value="스트로베리 딸기">
+          <svg class="berry-art" viewBox="0 0 128 128" role="img" aria-labelledby="strawberry-title">
+            <title id="strawberry-title">빨간 스트로베리 일러스트</title>
+            <path d="M64 34c-8-13-20-15-27-12 3 10 12 16 24 18M64 34c2-15 12-22 21-22 0 11-7 20-19 25M65 36c9-12 20-12 28-7-5 10-14 15-27 14" fill="#4d9860"/>
+            <path d="M64 35c-7-10-18-13-28-8 2 11 9 18 19 21-12 4-17 13-16 25 2 25 18 46 25 49 7-3 23-24 25-49 1-12-4-21-16-25 10-3 17-10 19-21-10-5-21-2-28 8z" fill="#e94f69"/>
+            <path d="M55 49c-6 7-9 16-8 27" fill="none" stroke="#ff9aa5" stroke-linecap="round" stroke-width="5"/>
+            <g fill="#ffe5a0">
+              <ellipse cx="54" cy="63" rx="2" ry="3" transform="rotate(-20 54 63)"/>
+              <ellipse cx="70" cy="61" rx="2" ry="3" transform="rotate(18 70 61)"/>
+              <ellipse cx="48" cy="79" rx="2" ry="3" transform="rotate(-12 48 79)"/>
+              <ellipse cx="64" cy="78" rx="2" ry="3"/>
+              <ellipse cx="78" cy="78" rx="2" ry="3" transform="rotate(12 78 78)"/>
+              <ellipse cx="53" cy="96" rx="2" ry="3" transform="rotate(-12 53 96)"/>
+              <ellipse cx="70" cy="96" rx="2" ry="3" transform="rotate(12 70 96)"/>
+              <ellipse cx="62" cy="112" rx="2" ry="3"/>
+            </g>
+          </svg>
+          <span class="berry-name">스트로베리</span>
+          <span class="berry-english">Strawberry</span>
+        </label>
+
+        <label class="berry-option raspberry">
+          <input type="checkbox" name="q" value="라즈베리 raspberry">
+          <svg class="berry-art" viewBox="0 0 128 128" role="img" aria-labelledby="raspberry-title">
+            <title id="raspberry-title">붉은 라즈베리 일러스트</title>
+            <path d="M62 36c-3-13 3-23 13-28 4 11 2 21-7 30M59 38c-10-10-20-9-28-3 7 9 16 12 29 10M70 39c9-10 20-10 28-3-7 9-16 12-29 10" fill="#559766"/>
+            <g fill="#d94e78" stroke="#c73d68" stroke-width="1.5">
+              <circle cx="49" cy="49" r="13"/>
+              <circle cx="68" cy="47" r="14"/>
+              <circle cx="84" cy="54" r="12"/>
+              <circle cx="39" cy="66" r="13"/>
+              <circle cx="57" cy="66" r="14"/>
+              <circle cx="76" cy="69" r="14"/>
+              <circle cx="91" cy="70" r="11"/>
+              <circle cx="45" cy="84" r="12"/>
+              <circle cx="63" cy="87" r="14"/>
+              <circle cx="81" cy="87" r="12"/>
+              <circle cx="54" cy="103" r="10"/>
+              <circle cx="70" cy="103" r="10"/>
+            </g>
+            <g fill="#ffb0c1">
+              <circle cx="45" cy="45" r="3"/>
+              <circle cx="65" cy="43" r="3"/>
+              <circle cx="80" cy="51" r="3"/>
+              <circle cx="54" cy="61" r="3"/>
+              <circle cx="73" cy="64" r="3"/>
+              <circle cx="59" cy="83" r="3"/>
+              <circle cx="77" cy="83" r="3"/>
+            </g>
+          </svg>
+          <span class="berry-name">라즈베리</span>
+          <span class="berry-english">Raspberry</span>
+        </label>
+
+        <label class="berry-option blueberry">
+          <input type="checkbox" name="q" value="블루베리 blueberry">
+          <svg class="berry-art" viewBox="0 0 128 128" role="img" aria-labelledby="blueberry-title">
+            <title id="blueberry-title">남색 블루베리 일러스트</title>
+            <path d="M61 40c-8-15-4-26 5-33 7 10 7 21 0 33M67 39c9-13 20-15 29-9-5 11-15 17-29 17" fill="#619269"/>
+            <path d="M64 41c-23 0-40 18-40 41 0 20 16 36 40 36s40-16 40-36c0-23-17-41-40-41z" fill="#4e65ad"/>
+            <path d="M37 67c4-11 13-18 25-20" fill="none" stroke="#8da0e3" stroke-linecap="round" stroke-width="6"/>
+            <path d="M57 48l7 8 7-8 8 7-6 8H55l-6-8z" fill="#303f7f"/>
+            <path d="M58 54l6 4 6-4-2 8h-8z" fill="#9ca9e2"/>
+            <circle cx="80" cy="79" r="4" fill="#7386ce"/>
+            <circle cx="52" cy="92" r="3" fill="#7386ce"/>
+          </svg>
+          <span class="berry-name">블루베리</span>
+          <span class="berry-english">Blueberry</span>
+        </label>
+      </div>
+
+      <button class="find-button" type="submit">베리를 찾아보자!</button>
+      <p class="note">선택한 베리의 이미지를 새 탭에서 찾아봅니다.</p>
+    </form>
+  </main>
+</body>
+</html>
