@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="선물할 토스트를 고르는 주문 목록 페이지">
+  <title>선물 만들기 | 토스트 선물상점 Toast &amp; Gift</title>
+  <!-- 구글 웹폰트 : Jua(제목), Gowun Dodum(본문) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <!-- 스타일시트 (1개) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="inner header__inner">
+      <h1>
+        <a href="index.html" class="logo">
+          <img src="images/toto.png" alt="" class="logo__img">
+          <span class="logo__text">
+            <span class="logo__en">Toast &amp; Gift</span>
+            토스트 선물상점
+          </span>
+        </a>
+      </h1>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li><a href="index.html" class="gnb__link">홈</a></li>
+          <li><a href="index.html#menu" class="gnb__link">토스트 소개</a></li>
+          <li><a href="order.html" class="gnb__link" aria-current="page">선물 만들기</a></li>
+          <li><a href="delivery.html" class="gnb__link">배송 조회</a></li>
+          <li><a href="cart.html" class="gnb__link gnb__link--cart">장바구니</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 0. 상단 배너 : 가게 주방에서 토스트를 굽는 토토 ===== -->
+  <div class="kitchen-banner">
+    <img src="images/toto-kitchen.jpg" alt="앞치마를 두른 토토가 가게 주방에서 식빵을 굽고 있는 모습" class="kitchen-banner__img">
+  </div>
+
+  <main class="inner">
+    <!-- ===== 1. 큰 제목 ===== -->
+    <h2 class="menu-headline">마음을 담아 굽는,<br>따뜻한 선물 토스트</h2>
+
+    <!-- ===== 2. 전체 토스트 목록 ===== -->
+    <section class="menu-all">
+      <ul class="toast-grid">
+        <li class="toast-card">
+          <a href="detail-egg.html" class="toast-card__link">
+            <div class="toast-card__thumb">
+              <span class="badge">인기</span>
+              <img src="images/egg-toast.png" alt="" class="toast-card__img">
+            </div>
+            <h3 class="toast-card__name">계란 토스트</h3>
+            <p class="toast-card__ing">반숙 계란 프라이, 양상추, 치즈</p>
+            <dl class="toast-card__info">
+              <div><dt>칼로리</dt><dd>420kcal</dd></div>
+              <div><dt>재료</dt><dd>4가지</dd></div>
+            </dl>
+            <p class="toast-card__price">4,500원</p>
+          </a>
+        </li>
+        <li class="toast-card">
+          <a href="detail-ham-cheese.html" class="toast-card__link">
+            <div class="toast-card__thumb">
+              <img src="images/ham-cheese-toast.png" alt="" class="toast-card__img">
+            </div>
+            <h3 class="toast-card__name">햄치즈 토스트</h3>
+            <p class="toast-card__ing">도톰한 햄, 녹아내리는 치즈</p>
+            <dl class="toast-card__info">
+              <div><dt>칼로리</dt><dd>480kcal</dd></div>
+              <div><dt>재료</dt><dd>3가지</dd></div>
+            </dl>
+            <p class="toast-card__price">4,800원</p>
+          </a>
+        </li>
+        <li class="toast-card">
+          <a href="detail-strawberry-jam.html" class="toast-card__link">
+            <div class="toast-card__thumb">
+              <span class="badge">달콤</span>
+              <img src="images/strawberry-jam-toast.png" alt="" class="toast-card__img">
+            </div>
+            <h3 class="toast-card__name">딸기잼 토스트</h3>
+            <p class="toast-card__ing">새콤달콤 딸기잼</p>
+            <dl class="toast-card__info">
+              <div><dt>칼로리</dt><dd>350kcal</dd></div>
+              <div><dt>재료</dt><dd>2가지</dd></div>
+            </dl>
+            <p class="toast-card__price">3,800원</p>
+          </a>
+        </li>
+        <li class="toast-card">
+          <a href="detail-chocolate-banana.html" class="toast-card__link">
+            <div class="toast-card__thumb">
+              <span class="badge">달콤</span>
+              <img src="images/chocolate-banana-toast.png" alt="" class="toast-card__img">
+            </div>
+            <h3 class="toast-card__name">초코바나나 토스트</h3>
+            <p class="toast-card__ing">진한 초콜릿, 동글동글 바나나</p>
+            <dl class="toast-card__info">
+              <div><dt>칼로리</dt><dd>460kcal</dd></div>
+              <div><dt>재료</dt><dd>3가지</dd></div>
+            </dl>
+            <p class="toast-card__price">4,500원</p>
+          </a>
+        </li>
+        <li class="toast-card">
+          <a href="detail-vegetable.html" class="toast-card__link">
+            <div class="toast-card__thumb">
+              <span class="badge">건강</span>
+              <img src="images/vegetable-toast.png" alt="" class="toast-card__img">
+            </div>
+            <h3 class="toast-card__name">야채 토스트</h3>
+            <p class="toast-card__ing">아삭한 양배추, 토마토, 치즈</p>
+            <dl class="toast-card__info">
+              <div><dt>칼로리</dt><dd>380kcal</dd></div>
+              <div><dt>재료</dt><dd>4가지</dd></div>
+            </dl>
+            <p class="toast-card__price">4,300원</p>
+          </a>
+        </li>
+        <li class="toast-card">
+          <a href="detail-special.html" class="toast-card__link">
+            <div class="toast-card__thumb">
+              <span class="badge">추천</span>
+              <img src="images/special-toast.png" alt="" class="toast-card__img">
+            </div>
+            <h3 class="toast-card__name">스페셜 토스트</h3>
+            <p class="toast-card__ing">계란, 베이컨, 토마토, 치즈, 햄, 양배추</p>
+            <dl class="toast-card__info">
+              <div><dt>칼로리</dt><dd>620kcal</dd></div>
+              <div><dt>재료</dt><dd>7가지</dd></div>
+            </dl>
+            <p class="toast-card__price">6,500원</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="footer__top">
+        <div>
+          <p class="footer__logo">토스트 선물상점 <span class="footer__en">Toast &amp; Gift</span></p>
+          <p>단 한 사람을 위해, 마음을 굽고 편지를 써요.</p>
+        </div>
+        <ul class="footer__menu">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html#menu">토스트 소개</a></li>
+          <li><a href="order.html">선물 만들기</a></li>
+          <li><a href="delivery.html">배송 조회</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+        </ul>
+      </div>
+      <address class="footer__info">
+        상호 : 토스트 선물상점 Toast &amp; Gift (가상 매장) | 주소 : 서울시 버터구 식빵로 12<br>
+        영업시간 : 매일 08:00 - 20:00 | 문의 : 02-123-4567
+      </address>
+      <p class="footer__copy">&copy; 2026 Toast &amp; Gift. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

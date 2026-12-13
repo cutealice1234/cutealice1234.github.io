@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="토토가 선물 토스트를 배달하는 경로를 보여주는 배송 조회 페이지">
+  <title>배송 조회 | 토스트 선물상점 Toast &amp; Gift</title>
+  <!-- 구글 웹폰트 : Jua(제목), Gowun Dodum(본문) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <!-- 스타일시트 (1개) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="inner header__inner">
+      <h1>
+        <a href="index.html" class="logo">
+          <img src="images/toto.png" alt="" class="logo__img">
+          <span class="logo__text">
+            <span class="logo__en">Toast &amp; Gift</span>
+            토스트 선물상점
+          </span>
+        </a>
+      </h1>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li><a href="index.html" class="gnb__link">홈</a></li>
+          <li><a href="index.html#menu" class="gnb__link">토스트 소개</a></li>
+          <li><a href="order.html" class="gnb__link">선물 만들기</a></li>
+          <li><a href="delivery.html" class="gnb__link" aria-current="page">배송 조회</a></li>
+          <li><a href="cart.html" class="gnb__link gnb__link--cart">장바구니</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner delivery">
+    <h2 class="menu-headline">토토가 마음을<br>배달하고 있어요</h2>
+
+    <!-- ===== 1. 배송 상태 요약 =====
+         자바스크립트 없이 @keyframes 로 "배송 중" → "배송 완료" 글자가 바뀝니다. -->
+    <section class="track-status" aria-label="배송 상태">
+      <div class="track-status__main">
+        <p class="track-status__state">
+          <span class="state state--moving">마음 배달 중</span>
+          <span class="state state--done">배송 완료</span>
+        </p>
+        <p class="track-status__eta">
+          <span class="eta eta--moving">도착 예정 <strong>오후 12:30</strong> (약 15분 남음)</span>
+          <span class="eta eta--done">오후 12:30에 <strong>선물이 도착했어요!</strong></span>
+        </p>
+      </div>
+      <dl class="track-status__info">
+        <div><dt>주문 상품</dt><dd>스페셜 토스트 1개</dd></div>
+        <div><dt>받는 분</dt><dd>우리 엄마</dd></div>
+        <div><dt>배송 주소</dt><dd>서울시 버터구 하트마을 7</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== 2. 배송 진행 단계 (선으로 연결) ===== -->
+    <section class="track-steps" aria-label="배송 진행 단계">
+      <ol class="track-steps__list">
+        <li class="track-step is-done">
+          <span class="track-step__dot"></span>
+          <span class="track-step__name">주문 접수</span>
+          <span class="track-step__time">오후 12:00</span>
+        </li>
+        <li class="track-step is-done">
+          <span class="track-step__dot"></span>
+          <span class="track-step__name">토스트 굽는 중</span>
+          <span class="track-step__time">오후 12:05</span>
+        </li>
+        <li class="track-step is-done">
+          <span class="track-step__dot"></span>
+          <span class="track-step__name">편지 쓰고 포장</span>
+          <span class="track-step__time">오후 12:12</span>
+        </li>
+        <li class="track-step is-now">
+          <span class="track-step__dot"></span>
+          <span class="track-step__name">마음 배달 중</span>
+          <span class="track-step__time">오후 12:15</span>
+        </li>
+        <li class="track-step is-last">
+          <span class="track-step__dot"></span>
+          <span class="track-step__name">배송 완료</span>
+          <span class="track-step__time">오후 12:30</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 3. 배송 지도 =====
+         토토가 가게(왼쪽 아래)에서 배송지(오른쪽 위)까지 길을 따라 이동합니다. -->
+    <section class="track-map" aria-label="배송 경로 지도">
+      <div class="map">
+        <img src="images/delivery-map.jpg" alt="토스트 선물상점에서 배송지까지 이어지는 마을 길 지도" class="map__bg">
+        <span class="map__pin map__pin--shop">토스트 선물상점</span>
+        <span class="map__pin map__pin--home">배송지</span>
+        <div class="map__toto">
+          <img src="images/toto-delivery.png" alt="선물 상자를 들고 걸어가는 토토">
+        </div>
+      </div>
+      <p class="track-map__note">페이지를 새로 고치면 가게에서 다시 출발해요.</p>
+    </section>
+
+    <div class="delivery__btns">
+      <a href="order.html" class="btn">다른 선물 보내기</a>
+      <a href="index.html" class="btn btn--line">홈으로</a>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="footer__top">
+        <div>
+          <p class="footer__logo">토스트 선물상점 <span class="footer__en">Toast &amp; Gift</span></p>
+          <p>단 한 사람을 위해, 마음을 굽고 편지를 써요.</p>
+        </div>
+        <ul class="footer__menu">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html#menu">토스트 소개</a></li>
+          <li><a href="order.html">선물 만들기</a></li>
+          <li><a href="delivery.html">배송 조회</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+        </ul>
+      </div>
+      <address class="footer__info">
+        상호 : 토스트 선물상점 Toast &amp; Gift (가상 매장) | 주소 : 서울시 버터구 식빵로 12<br>
+        영업시간 : 매일 08:00 - 20:00 | 문의 : 02-123-4567
+      </address>
+      <p class="footer__copy">&copy; 2026 Toast &amp; Gift. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

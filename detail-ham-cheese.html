@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="햄치즈 토스트를 선물용으로 주문하고 빵 위에 편지를 쓰는 페이지">
+  <title>햄치즈 토스트 주문 | 토스트 선물상점 Toast &amp; Gift</title>
+  <!-- 구글 웹폰트 : Jua(제목), Gowun Dodum(본문) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <!-- 스타일시트 (1개) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="inner header__inner">
+      <h1>
+        <a href="index.html" class="logo">
+          <img src="images/toto.png" alt="" class="logo__img">
+          <span class="logo__text">
+            <span class="logo__en">Toast &amp; Gift</span>
+            토스트 선물상점
+          </span>
+        </a>
+      </h1>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li><a href="index.html" class="gnb__link">홈</a></li>
+          <li><a href="index.html#menu" class="gnb__link">토스트 소개</a></li>
+          <li><a href="order.html" class="gnb__link" aria-current="page">선물 만들기</a></li>
+          <li><a href="delivery.html" class="gnb__link">배송 조회</a></li>
+          <li><a href="cart.html" class="gnb__link gnb__link--cart">장바구니</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner">
+    <!-- 현재 위치 -->
+    <nav aria-label="현재 위치">
+      <ol class="breadcrumb">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="order.html">선물 만들기</a></li>
+        <li aria-current="page">햄치즈 토스트</li>
+      </ol>
+    </nav>
+
+    <div class="detail">
+      <!-- ===== 왼쪽 : 토스트 정보 ===== -->
+      <section class="detail__info">
+        <img src="images/ham-cheese-toast.png" alt="햄치즈 토스트" class="detail__img">
+        <h2 class="detail__name">햄치즈 토스트</h2>
+        <p class="detail__desc">도톰한 햄과 녹아내리는 치즈의 짭짤하고 고소한 조합. 누구에게나 사랑받는 맛이에요.</p>
+        <ul class="tag-list" aria-label="기본 재료">
+          <li class="tag">식빵</li>
+          <li class="tag">햄</li>
+          <li class="tag">치즈</li>
+        </ul>
+        <p class="detail__price">
+          <span class="detail__price-label">1개 가격</span>
+          <span class="gift-badge">선물 포장 무료</span>
+          <strong class="detail__price-num">4,800원</strong>
+        </p>
+      </section>
+
+      <!-- ===== 오른쪽 : 주문서 =====
+           자바스크립트 없이 제출하면 #order-complete 로 이동해 완료 모달이 열립니다. -->
+      <form action="#order-complete" method="get" class="order-form order-form--ham-cheese">
+        <input type="hidden" name="toast" value="ham-cheese">
+        <!-- 수량(라디오)과 추가 재료(체크박스)는 폼 맨 위에 모아 둡니다.
+             뒤에 오는 형제 요소를 ~ 선택자로 고를 수 있어서
+             CSS 카운터로 총 가격을 계산할 수 있습니다. 실제 버튼 모양은 아래 label이 담당합니다. -->
+        <input type="radio" id="qty-1" name="qty" value="1" class="hidden-input" checked>
+        <input type="radio" id="qty-2" name="qty" value="2" class="hidden-input">
+        <input type="radio" id="qty-3" name="qty" value="3" class="hidden-input">
+        <input type="checkbox" id="add-cheese" name="extra" value="cheese" class="hidden-input">
+        <input type="checkbox" id="add-ham" name="extra" value="ham" class="hidden-input">
+        <input type="checkbox" id="add-egg" name="extra" value="egg" class="hidden-input">
+        <input type="checkbox" id="add-tomato" name="extra" value="tomato" class="hidden-input">
+
+        <!-- 1. 추가 재료 (텍스트 선택) -->
+        <fieldset class="form-box">
+          <legend class="form-box__title">재료 추가하기</legend>
+          <p class="form-box__guide">더 넣고 싶은 재료를 모두 골라 주세요.</p>
+          <ul class="option-list">
+            <li><label for="add-cheese" class="option__label">치즈 <span class="option__price">500원</span></label></li>
+            <li><label for="add-ham" class="option__label">햄 <span class="option__price">800원</span></label></li>
+            <li><label for="add-egg" class="option__label">계란 <span class="option__price">700원</span></label></li>
+            <li><label for="add-tomato" class="option__label">토마토 <span class="option__price">600원</span></label></li>
+          </ul>
+        </fieldset>
+
+        <!-- 2. 수량과 받는 사람 -->
+        <fieldset class="form-box">
+          <legend class="form-box__title">수량과 배송지</legend>
+          <div class="field">
+            <span class="field__label">수량</span>
+            <div class="qty-list">
+              <label for="qty-1" class="qty-label">1개</label>
+              <label for="qty-2" class="qty-label">2개</label>
+              <label for="qty-3" class="qty-label">3개</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="to" class="field__label">받는 사람</label>
+            <input type="text" id="to" name="to" placeholder="예) 우리 엄마" required class="field__input">
+          </div>
+          <div class="field">
+            <label for="from" class="field__label">보내는 사람</label>
+            <input type="text" id="from" name="from" placeholder="예) 사랑하는 딸" class="field__input">
+          </div>
+          <div class="field">
+            <label for="address" class="field__label">배송 주소</label>
+            <input type="text" id="address" name="address" placeholder="예) 서울시 버터구 하트마을 7" required class="field__input">
+          </div>
+          <div class="field">
+            <label for="memo" class="field__label">배송 요청</label>
+            <select id="memo" name="memo" class="field__input">
+              <option value="door">문 앞에 놓아 주세요</option>
+              <option value="call">도착하면 전화 주세요</option>
+              <option value="surprise">깜짝 선물이니 벨만 눌러 주세요</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- 3. 편지 소스 + 빵 위에 편지 쓰기
+             라디오(input)와 편지 빵(.letter-bread)이 같은 부모 안에 있어야
+             :checked ~ 선택자로 글씨 색이 바뀝니다. -->
+        <fieldset class="form-box">
+          <legend class="form-box__title">빵 위에 편지 쓰기</legend>
+          <p class="form-box__guide">편지를 쓸 소스를 고른 뒤, 빵 위에 한마디를 적어 주세요.</p>
+
+          <input type="radio" id="sauce-choco" name="sauce" value="chocolate" class="sauce-input" checked>
+          <label for="sauce-choco" class="sauce-choice">
+            <img src="images/letter-chocolate.png" alt="" class="sauce-choice__img">초콜릿
+          </label>
+          <input type="radio" id="sauce-cream" name="sauce" value="cream" class="sauce-input">
+          <label for="sauce-cream" class="sauce-choice">
+            <img src="images/letter-cream.png" alt="" class="sauce-choice__img">화이트 크림
+          </label>
+
+          <div class="letter-bread">
+            <label for="letter" class="sr-only">빵 위에 쓸 편지</label>
+            <textarea id="letter" name="letter" class="letter-text" maxlength="30" required placeholder="여기에 편지를 써 주세요"></textarea>
+          </div>
+          <p class="letter-note">빵 크기에 맞게 최대 30자까지 쓸 수 있어요.</p>
+        </fieldset>
+
+        <!-- 총 가격 : CSS 카운터(counter)로 계산해서 표시 -->
+        <p class="total">
+          <span class="total__label">결제 금액</span>
+          <span class="total__price">원</span>
+        </p>
+
+        <!-- 같은 주문서를 두 버튼으로 나눔 : 장바구니 담기는 formaction 으로 다른 창(#cart-added)을 엶 -->
+        <div class="form-actions">
+          <button type="submit" formaction="#cart-added" formnovalidate class="btn btn--line">장바구니 담기</button>
+          <button type="submit" class="btn">구매하기</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== 장바구니 담기 완료 창 ===== -->
+  <div class="modal modal--added" id="cart-added" role="dialog" aria-labelledby="cart-added-title">
+    <!-- 토스트가 오른쪽 위 장바구니로 날아가는 그림 -->
+    <img src="images/ham-cheese-toast.png" alt="" class="fly-toast">
+    <div class="modal__box added">
+      <p class="added__icon" aria-hidden="true">&#128722;</p>
+      <h2 class="modal__title" id="cart-added-title">장바구니에 추가되었어요!</h2>
+      <p class="modal__desc">햄치즈 토스트를 장바구니에 담았어요.</p>
+      <div class="modal__btns">
+        <a href="cart.html#item-ham-cheese" class="btn">장바구니 보기</a>
+        <a href="detail-ham-cheese.html" class="btn btn--line">계속 둘러보기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 주문 완료 모달 (CSS :target) ===== -->
+  <div class="modal" id="order-complete" role="dialog" aria-labelledby="modal-title">
+    <div class="modal__box">
+      <img src="images/toto.png" alt="" class="modal__img">
+      <h2 class="modal__title" id="modal-title">마음이 포장되었어요!</h2>
+      <p class="modal__desc">토토가 빵 위에 정성껏 편지를 써서<br>햄치즈 토스트를 따끈하게 전해 드릴게요.</p>
+      <div class="modal__btns">
+        <a href="delivery.html" class="btn">배송 조회하기</a>
+        <a href="order.html" class="btn btn--line">다른 선물 고르기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="footer__top">
+        <div>
+          <p class="footer__logo">토스트 선물상점 <span class="footer__en">Toast &amp; Gift</span></p>
+          <p>단 한 사람을 위해, 마음을 굽고 편지를 써요.</p>
+        </div>
+        <ul class="footer__menu">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html#menu">토스트 소개</a></li>
+          <li><a href="order.html">선물 만들기</a></li>
+          <li><a href="delivery.html">배송 조회</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+        </ul>
+      </div>
+      <address class="footer__info">
+        상호 : 토스트 선물상점 Toast &amp; Gift (가상 매장) | 주소 : 서울시 버터구 식빵로 12<br>
+        영업시간 : 매일 08:00 - 20:00 | 문의 : 02-123-4567
+      </address>
+      <p class="footer__copy">&copy; 2026 Toast &amp; Gift. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

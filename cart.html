@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="선물할 장바구니에 담은 선물 토스트 목록">
+  <title>장바구니 | 토스트 선물상점 Toast &amp; Gift</title>
+  <!-- 구글 웹폰트 : Jua(제목), Gowun Dodum(본문) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <!-- 스타일시트 (1개) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="inner header__inner">
+      <h1>
+        <a href="index.html" class="logo">
+          <img src="images/toto.png" alt="" class="logo__img">
+          <span class="logo__text">
+            <span class="logo__en">Toast &amp; Gift</span>
+            토스트 선물상점
+          </span>
+        </a>
+      </h1>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li><a href="index.html" class="gnb__link">홈</a></li>
+          <li><a href="index.html#menu" class="gnb__link">토스트 소개</a></li>
+          <li><a href="order.html" class="gnb__link">선물 만들기</a></li>
+          <li><a href="delivery.html" class="gnb__link">배송 조회</a></li>
+          <li><a href="cart.html" class="gnb__link gnb__link--cart" aria-current="page">장바구니</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner cart">
+    <h2 class="menu-headline">장바구니</h2>
+
+    <!-- 처음에는 빈 장바구니.
+         상세 페이지에서 "장바구니 담기" → cart.html#item-토스트 로 오면
+         :target 으로 그 상품만 보이고, 결제 금액도 CSS 카운터로 계산됩니다.
+         "삭제"를 누르면 주소가 #cart 로 바뀌어 다시 빈 장바구니가 됩니다. -->
+    <div class="cart__layout" id="cart">
+      <ul class="cart-list" aria-label="장바구니에 담은 토스트">
+        <li class="cart-item" id="item-egg">
+          <a href="#cart" class="cart-item__remove" aria-label="이 상품 삭제">&times; 삭제</a>
+          <a href="detail-egg.html" class="cart-item__thumb">
+            <img src="images/egg-toast.png" alt="계란 토스트" class="cart-item__img">
+          </a>
+          <div class="cart-item__body">
+            <h3 class="cart-item__name">계란 토스트</h3>
+            <dl class="cart-item__info">
+              <div><dt>기본 재료</dt><dd>식빵, 계란 프라이, 양상추, 치즈</dd></div>
+              <div><dt>선물 포장</dt><dd>무료</dd></div>
+            </dl>
+            <div class="cart-item__bottom">
+              <p class="cart-item__qty">수량 <strong>1개</strong></p>
+              <p class="cart-item__price">4,500원</p>
+            </div>
+          </div>
+        </li>
+        <li class="cart-item" id="item-ham-cheese">
+          <a href="#cart" class="cart-item__remove" aria-label="이 상품 삭제">&times; 삭제</a>
+          <a href="detail-ham-cheese.html" class="cart-item__thumb">
+            <img src="images/ham-cheese-toast.png" alt="햄치즈 토스트" class="cart-item__img">
+          </a>
+          <div class="cart-item__body">
+            <h3 class="cart-item__name">햄치즈 토스트</h3>
+            <dl class="cart-item__info">
+              <div><dt>기본 재료</dt><dd>식빵, 햄, 치즈</dd></div>
+              <div><dt>선물 포장</dt><dd>무료</dd></div>
+            </dl>
+            <div class="cart-item__bottom">
+              <p class="cart-item__qty">수량 <strong>1개</strong></p>
+              <p class="cart-item__price">4,800원</p>
+            </div>
+          </div>
+        </li>
+        <li class="cart-item" id="item-strawberry-jam">
+          <a href="#cart" class="cart-item__remove" aria-label="이 상품 삭제">&times; 삭제</a>
+          <a href="detail-strawberry-jam.html" class="cart-item__thumb">
+            <img src="images/strawberry-jam-toast.png" alt="딸기잼 토스트" class="cart-item__img">
+          </a>
+          <div class="cart-item__body">
+            <h3 class="cart-item__name">딸기잼 토스트</h3>
+            <dl class="cart-item__info">
+              <div><dt>기본 재료</dt><dd>식빵, 딸기잼</dd></div>
+              <div><dt>선물 포장</dt><dd>무료</dd></div>
+            </dl>
+            <div class="cart-item__bottom">
+              <p class="cart-item__qty">수량 <strong>1개</strong></p>
+              <p class="cart-item__price">3,800원</p>
+            </div>
+          </div>
+        </li>
+        <li class="cart-item" id="item-chocolate-banana">
+          <a href="#cart" class="cart-item__remove" aria-label="이 상품 삭제">&times; 삭제</a>
+          <a href="detail-chocolate-banana.html" class="cart-item__thumb">
+            <img src="images/chocolate-banana-toast.png" alt="초코바나나 토스트" class="cart-item__img">
+          </a>
+          <div class="cart-item__body">
+            <h3 class="cart-item__name">초코바나나 토스트</h3>
+            <dl class="cart-item__info">
+              <div><dt>기본 재료</dt><dd>식빵, 초콜릿, 바나나</dd></div>
+              <div><dt>선물 포장</dt><dd>무료</dd></div>
+            </dl>
+            <div class="cart-item__bottom">
+              <p class="cart-item__qty">수량 <strong>1개</strong></p>
+              <p class="cart-item__price">4,500원</p>
+            </div>
+          </div>
+        </li>
+        <li class="cart-item" id="item-vegetable">
+          <a href="#cart" class="cart-item__remove" aria-label="이 상품 삭제">&times; 삭제</a>
+          <a href="detail-vegetable.html" class="cart-item__thumb">
+            <img src="images/vegetable-toast.png" alt="야채 토스트" class="cart-item__img">
+          </a>
+          <div class="cart-item__body">
+            <h3 class="cart-item__name">야채 토스트</h3>
+            <dl class="cart-item__info">
+              <div><dt>기본 재료</dt><dd>식빵, 양배추, 토마토, 치즈</dd></div>
+              <div><dt>선물 포장</dt><dd>무료</dd></div>
+            </dl>
+            <div class="cart-item__bottom">
+              <p class="cart-item__qty">수량 <strong>1개</strong></p>
+              <p class="cart-item__price">4,300원</p>
+            </div>
+          </div>
+        </li>
+        <li class="cart-item" id="item-special">
+          <a href="#cart" class="cart-item__remove" aria-label="이 상품 삭제">&times; 삭제</a>
+          <a href="detail-special.html" class="cart-item__thumb">
+            <img src="images/special-toast.png" alt="스페셜 토스트" class="cart-item__img">
+          </a>
+          <div class="cart-item__body">
+            <h3 class="cart-item__name">스페셜 토스트</h3>
+            <dl class="cart-item__info">
+              <div><dt>기본 재료</dt><dd>식빵, 계란, 베이컨, 토마토, 치즈, 햄, 양배추</dd></div>
+              <div><dt>선물 포장</dt><dd>무료</dd></div>
+            </dl>
+            <div class="cart-item__bottom">
+              <p class="cart-item__qty">수량 <strong>1개</strong></p>
+              <p class="cart-item__price">6,500원</p>
+            </div>
+          </div>
+        </li>
+        <li class="cart-empty">
+          <p>장바구니가 비었어요.</p>
+          <a href="index.html#menu" class="btn">토스트 담으러 가기</a>
+        </li>
+      </ul>
+
+      <!-- ===== 결제 금액 요약 ===== -->
+      <aside class="cart-summary" aria-label="결제 금액">
+        <h3 class="cart-summary__title">결제 금액</h3>
+        <dl class="cart-summary__list">
+          <div><dt>상품 수량</dt><dd class="sum-qty">개</dd></div>
+          <div><dt>선물 포장</dt><dd>무료</dd></div>
+          <div><dt>배송비</dt><dd>무료</dd></div>
+        </dl>
+        <p class="cart-summary__total">총 <strong class="sum-total">원</strong></p>
+        <a href="#order-complete" class="btn cart-summary__btn">선물 주문하기</a>
+        <a href="index.html#menu" class="btn btn--line cart-summary__btn">계속 담기</a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== 주문 완료 모달 (CSS :target) ===== -->
+  <div class="modal" id="order-complete" role="dialog" aria-labelledby="modal-title">
+    <div class="modal__box">
+      <img src="images/toto.png" alt="" class="modal__img">
+      <h2 class="modal__title" id="modal-title">마음이 포장되었어요!</h2>
+      <p class="modal__desc">장바구니에 담은 토스트를<br>토토가 정성껏 포장해서 전해 드릴게요.</p>
+      <div class="modal__btns">
+        <a href="delivery.html" class="btn">배송 조회하기</a>
+        <a href="index.html" class="btn btn--line">홈으로</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="footer__top">
+        <div>
+          <p class="footer__logo">토스트 선물상점 <span class="footer__en">Toast &amp; Gift</span></p>
+          <p>단 한 사람을 위해, 마음을 굽고 편지를 써요.</p>
+        </div>
+        <ul class="footer__menu">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html#menu">토스트 소개</a></li>
+          <li><a href="order.html">선물 만들기</a></li>
+          <li><a href="delivery.html">배송 조회</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+        </ul>
+      </div>
+      <address class="footer__info">
+        상호 : 토스트 선물상점 Toast &amp; Gift (가상 매장) | 주소 : 서울시 버터구 식빵로 12<br>
+        영업시간 : 매일 08:00 - 20:00 | 문의 : 02-123-4567
+      </address>
+      <p class="footer__copy">&copy; 2026 Toast &amp; Gift. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

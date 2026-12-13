@@ -1,0 +1,2164 @@
+@charset "UTF-8";
+/* =========================================================
+   토토의 편지 토스트 - 공통 스타일시트 (style.css 1개)
+   목차
+   1. 기본 설정 (변수, 리셋, 글꼴)
+   2. 공통 요소 (레이아웃, 버튼, 제목)
+   3. 헤더 / 내비게이션
+   4. 메인 페이지 (index.html)
+   5. 주문 목록 페이지 (order.html)
+   6. 상세 주문 페이지 (detail-*.html)
+   7. 주문 완료 모달 (:target)
+   7-1. 배송 조회 페이지
+   7-2. 장바구니
+   8. 푸터
+   9. 반응형 (@media)
+   ========================================================= */
+
+/* ---------- 1. 기본 설정 ---------- */
+:root {
+  /* 색상 */
+  /* 가게 그림(hero-shop.jpg)에서 뽑은 색 */
+  --color-bg: #f7efe3;          /* 크림 : 전체 배경 */
+  --color-bg-soft: #efe2cf;     /* 진한 크림 : 구분 영역 */
+  --color-white: #ffffff;
+  --color-text: #4f3423;        /* 본문 진한 나무색 */
+  --color-text-soft: #85614a;   /* 보조 글자 */
+  --color-crust: #9a6440;       /* 나무색 : 테두리, 그림자 */
+  --color-bread: #e8d6bf;       /* 연한 테두리 */
+  --color-choco: #5b3420;       /* 초콜릿 (편지 글씨) */
+  --color-cream: #fffdf7;       /* 화이트 크림 */
+  --color-point: #8a5a78;       /* 자두색 : 버튼, 강조 */
+  --color-point-dark: #6e4560;
+  --color-heading: #6e4560;     /* 제목 */
+  --color-rose: #e8a5a5;        /* 장미색 : 꼬리표, 하트 */
+  --color-rose-soft: #f8e1e1;
+  --color-green: #8ba86b;       /* 잎사귀색 : 완료 상태 */
+
+  /* 모양 */
+  --radius-s: 14px;
+  --radius-m: 24px;
+  --radius-l: 40px;
+  --shadow: 0 8px 0 rgba(154, 100, 64, 0.16);
+  --shadow-hover: 0 14px 0 rgba(154, 100, 64, 0.2);
+
+  /* 글꼴 */
+  --font-title: "Jua", sans-serif;
+  --font-body: "Gowun Dodum", sans-serif;
+
+  --max-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;   /* 기본 18px : 작은 글씨 최소화 */
+  line-height: 1.7;
+  word-break: keep-all;  /* 한글 단어 단위 줄바꿈 */
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 화면에서는 숨기고 스크린리더에는 읽히게 하는 클래스 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 2. 공통 요소 ---------- */
+.inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section {
+  padding: 110px 0;
+}
+
+.section--soft {
+  background-color: var(--color-bg-soft);
+}
+
+/* 섹션 제목 묶음 */
+.section-head {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.section-head__label {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  color: var(--color-point-dark);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+}
+
+.section-head__title {
+  font-size: 2.75rem;
+}
+
+.section-head__desc {
+  margin-top: 14px;
+  color: var(--color-text-soft);
+  font-size: 1.25rem;
+}
+
+/* 버튼 */
+.btn {
+  display: inline-block;
+  padding: 18px 40px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--color-point);
+  box-shadow: 0 6px 0 var(--color-point-dark);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 var(--color-point-dark);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--color-point-dark);
+}
+
+.btn--line {
+  background-color: var(--color-white);
+  box-shadow: 0 6px 0 var(--color-crust);
+  color: var(--color-text);
+}
+
+.btn--line:hover,
+.btn--line:focus-visible {
+  box-shadow: 0 9px 0 var(--color-crust);
+}
+
+/* 접시 위 토스트
+   토스트 이미지 아래쪽에 여백(padding)을 주고,
+   그 자리에 접시를 배경으로 깔아 접시 위에 놓인 것처럼 보이게 함 */
+.menu-item__img,
+.toast-card__img,
+.detail__img {
+  padding: 0 9% 22%;
+  background: url("../images/plate.png") center bottom / 100% auto no-repeat;
+}
+
+/* 선물 포장 무료 꼬리표 */
+.gift-badge {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background-color: var(--color-rose);
+  color: #5a2f3f;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+/* 재료 태그 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: var(--color-bg-soft);
+  font-size: 1rem;
+}
+
+/* ---------- 3. 헤더 / 내비게이션 ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(247, 239, 227, 0.95);
+  border-bottom: 3px dashed var(--color-bread);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  color: var(--color-heading);
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo__en {
+  color: var(--color-point);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.logo__img {
+  width: 56px;
+}
+
+.gnb__list {
+  display: flex;
+  gap: 12px;
+}
+
+.gnb__link {
+  display: block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  transition: background-color 0.2s;
+}
+
+.gnb__link:hover,
+.gnb__link:focus-visible {
+  background-color: var(--color-bg-soft);
+}
+
+/* 현재 페이지 표시 */
+.gnb__link[aria-current="page"] {
+  background-color: var(--color-point);
+  color: var(--color-white);
+}
+
+/* ---------- 4. 메인 페이지 ---------- */
+
+/* 4-1. 메인 배너 (가게 그림 + 소개 문구) */
+.hero {
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 화면 너비가 달라도 그림 비율 유지 */
+}
+
+/* 글씨가 잘 보이도록 왼쪽을 어둡게 */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(58, 36, 50, 0.82) 0%, rgba(58, 36, 50, 0.55) 38%, rgba(58, 36, 50, 0) 65%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding-bottom: 72px;
+}
+
+.hero__text {
+  max-width: 560px;
+  color: var(--color-white);
+}
+
+.hero__sub {
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 1.625rem;
+}
+
+.hero__en {
+  color: var(--color-rose);
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+}
+
+.hero__title {
+  margin-bottom: 10px;
+  font-size: 4.5rem;
+}
+
+.hero__desc {
+  margin-top: 18px;
+  margin-bottom: 32px;
+  font-size: 1.25rem;
+}
+
+.hero__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* 가게 앞에 서 있는 토토 */
+.hero__toto {
+  position: absolute;
+  z-index: 1;
+  right: 4%;
+  bottom: 12px;
+  width: 170px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 토토가 둥실둥실 */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+/* 4-2. 주문 방법 4단계 */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  counter-reset: step; /* CSS 카운터로 단계 번호 */
+}
+
+.step {
+  position: relative;
+  padding: 36px 24px 32px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  text-align: center;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  border-radius: 50%;
+  background-color: var(--color-point);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  line-height: 48px;
+}
+
+/* 단계 사이 화살표 */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  border: 10px solid transparent;
+  border-left: 14px solid var(--color-crust);
+}
+
+.step__visual {
+  margin: 0 auto 18px;
+  max-width: 220px;
+}
+
+.step__title {
+  margin-bottom: 10px;
+  font-size: 1.625rem;
+}
+
+.step__desc {
+  color: var(--color-text-soft);
+}
+
+/* 4-3. 토스트 종류 : 물방울 무늬 배경 + 리본 액자 메뉴판 */
+.menu-board-wrap {
+  padding: 90px 0;
+  /* 연분홍 바탕에 작은 물방울 무늬 */
+  background-color: #f4e6e1;
+  background-image: radial-gradient(circle, #ecd3cd 0 4px, transparent 5px);
+  background-size: 36px 36px;
+}
+
+/* 리본 액자 그림 (menu-frame.jpg, 1200 × 1763) */
+.menu-board {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 190px 150px 200px;   /* 액자 안쪽 크림색 칸에 내용이 오도록 */
+  border-radius: var(--radius-l);
+  background: url("../images/menu-frame.jpg") center / 100% 100% no-repeat;
+  box-shadow: 0 12px 0 rgba(224, 104, 140, 0.18);
+}
+
+.menu-board .section-head {
+  margin-bottom: 40px;
+}
+
+.menu-board .section-head__label {
+  background-color: var(--color-rose-soft);
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 카드 상자 없이 메뉴판처럼 : 점선으로만 칸을 나눔 */
+.menu-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 22px 40px;
+  text-align: center;
+}
+
+.menu-item:not(:nth-child(3n)) {
+  border-right: 3px dotted var(--color-rose);
+}
+
+.menu-item:nth-child(n + 4) {
+  border-top: 3px dotted var(--color-rose);
+  padding-top: 40px;
+}
+
+.menu-item__img {
+  width: 220px;
+  height: 200px;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+
+.menu-item__name {
+  font-size: 1.75rem;
+  color: var(--color-heading);
+}
+
+.menu-item__price {
+  margin-bottom: 10px;
+  color: #d9577f;   /* 리본 분홍 */
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+}
+
+.menu-item__desc {
+  margin-bottom: 8px;
+}
+
+.menu-item__ing {
+  margin-bottom: 20px;
+  color: var(--color-text-soft);
+  font-size: 1rem;
+}
+
+/* 리본 모양 링크 */
+.menu-item__link {
+  position: relative;
+  margin-top: auto;
+  padding: 8px 28px;
+  background-color: #e0688c;
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* 양 끝을 V자로 잘라 리본처럼 */
+.menu-item__link::before,
+.menu-item__link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  border-style: solid;
+  border-color: #e0688c;
+  transition: border-color 0.2s;
+}
+
+.menu-item__link::before {
+  left: -16px;
+  border-width: 22px 0 22px 16px;
+  border-left-color: transparent;
+}
+
+.menu-item__link::after {
+  right: -16px;
+  border-width: 22px 16px 22px 0;
+  border-right-color: transparent;
+}
+
+.menu-item__link:hover,
+.menu-item__link:focus-visible {
+  background-color: var(--color-point);
+  transform: translateY(-3px);
+}
+
+.menu-item__link:hover::before,
+.menu-item__link:hover::after,
+.menu-item__link:focus-visible::before,
+.menu-item__link:focus-visible::after {
+  border-color: var(--color-point);
+  border-left-color: transparent;
+}
+
+.menu-item__link:hover::after,
+.menu-item__link:focus-visible::after {
+  border-left-color: var(--color-point);
+  border-right-color: transparent;
+}
+
+.menu-item__badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background-color: var(--color-rose);
+  color: #5a2f3f;
+  font-family: var(--font-title);
+  font-size: 1rem;
+}
+
+/* 4-4. 재료 소개 */
+.ingredient {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.ingredient__visual {
+  flex: 0 0 400px;
+  padding: 32px;
+  border-radius: var(--radius-l);
+  background-color: #ead9c1;   /* 배경과 구분되는 베이지 */
+}
+
+.ingredient__list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ingredient__item {
+  padding: 14px 14px 22px;
+  border-radius: var(--radius-m);
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+/* 재료 이미지 : 카드 위쪽을 크게 채우는 파스텔 타일 */
+.ingredient__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 14px;
+  padding: 8%;
+  border-radius: var(--radius-s);
+  background-color: #e4f2dc;          /* 민트 */
+  object-fit: contain;
+}
+
+/* 카드마다 배경색을 번갈아 바꿈 */
+.ingredient__item:nth-child(4n + 2) .ingredient__img { background-color: #fde3dc; } /* 복숭아 */
+.ingredient__item:nth-child(4n + 3) .ingredient__img { background-color: #e1ecfa; } /* 하늘 */
+.ingredient__item:nth-child(4n + 4) .ingredient__img { background-color: #efe4f7; } /* 라벤더 */
+
+.ingredient__name {
+  margin-bottom: 4px;
+  font-size: 1.375rem;
+}
+
+.ingredient__text {
+  color: var(--color-text-soft);
+}
+
+.ingredient-more {
+  margin-top: 56px;
+}
+
+.ingredient-more__title {
+  margin-bottom: 20px;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.ingredient-more .ingredient__list {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* 4-5. 편지 소스 소개 */
+.sauce-intro {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sauce-intro__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 32px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.sauce-intro__img {
+  width: 260px;
+}
+
+.sauce-intro__name {
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+}
+
+/* 4-5-1. 편지봉투 열기 (체크박스 :checked) */
+.envelope {
+  position: relative;
+  display: block;
+  width: 500px;
+  height: 620px;             /* 토스트가 올라올 자리까지 포함 */
+  margin: 0 auto;
+  cursor: pointer;
+  perspective: 1200px;       /* 뚜껑이 입체적으로 젖혀지도록 */
+}
+
+/* 겹치는 순서 : 열린 뚜껑(1) < 토스트(2) < 봉투 몸통(3) < 닫힌 뚜껑(4) */
+.envelope__body {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 100%;
+}
+
+.envelope__flap {
+  position: absolute;
+  left: 0;
+  bottom: 131px;             /* 몸통 윗변(344px) - 뚜껑 높이(213px) */
+  z-index: 4;
+  width: 100%;
+  transform-origin: center top;
+  /* 닫힐 때 : 토스트가 먼저 내려간 뒤 뚜껑이 닫힘 */
+  transition: transform 0.6s 0.5s, z-index 0s 0.8s;
+}
+
+.envelope__toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 2;
+  width: 300px;
+  margin-left: -150px;
+  transition: transform 0.7s ease-in-out;
+}
+
+.envelope__toast-img {
+  width: 100%;
+}
+
+/* 빵 위에 초콜릿으로 쓴 편지 */
+.envelope__message {
+  position: absolute;
+  top: 22%;
+  left: 12%;
+  right: 12%;
+  color: var(--color-choco);
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.envelope__from {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.125rem;
+  color: #8a5a3c;
+}
+
+/* 봉투에 마우스를 올리면 살짝 흔들림 */
+.envelope:hover .envelope__body,
+.envelope:hover .envelope__flap {
+  filter: brightness(1.03);
+}
+
+/* --- 열렸을 때 --- */
+#envelope-toggle:checked + .envelope .envelope__flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+  /* 열릴 때 : 뚜껑이 먼저 젖혀짐 */
+  transition: transform 0.6s, z-index 0s 0.3s;
+}
+
+#envelope-toggle:checked + .envelope .envelope__toast {
+  transform: translateY(-290px);
+  transition-delay: 0.5s;      /* 뚜껑이 열린 다음 올라옴 */
+}
+
+#envelope-toggle:focus-visible + .envelope {
+  outline: 3px solid var(--color-point);
+  outline-offset: 8px;
+  border-radius: var(--radius-m);
+}
+
+/* 안내 문구 바꾸기 */
+.envelope__hint {
+  display: grid;
+  margin-top: 28px;
+  color: var(--color-text-soft);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.hint--closed,
+.hint--open {
+  grid-area: 1 / 1;
+}
+
+.hint--open {
+  visibility: hidden;
+}
+
+#envelope-toggle:checked ~ .envelope__hint .hint--closed {
+  visibility: hidden;
+}
+
+#envelope-toggle:checked ~ .envelope__hint .hint--open {
+  visibility: visible;
+}
+
+/* 4-6. 하단 주문 유도 배너 */
+.cta {
+  padding: 90px 0;
+  background-color: var(--color-choco);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.cta__title {
+  margin-bottom: 16px;
+  font-size: 2.5rem;
+}
+
+.cta__desc {
+  margin-bottom: 36px;
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+/* ---------- 5. 주문 목록 페이지 ---------- */
+
+/* 5-0. 상단 배너 (toto-kitchen.jpg, 화면 너비 꽉 차게) */
+.kitchen-banner {
+  height: 560px;
+  overflow: hidden;
+}
+
+.kitchen-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* 화면 비율이 달라도 그림이 찌그러지지 않게 */
+  object-position: center 40%;
+}
+
+/* 5-1. 큰 제목 */
+.menu-headline {
+  padding: 90px 0 60px;
+  color: var(--color-heading);
+  font-size: 3.5rem;
+  text-align: center;
+}
+
+/* 5-3. 전체 토스트 카드 */
+.menu-all {
+  padding-bottom: 120px;
+}
+
+.toast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px 32px;
+}
+
+.toast-card__link {
+  display: block;
+}
+
+/* 베이지색 둥근 이미지 칸 */
+.toast-card__thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 22px;
+  border-radius: var(--radius-m);
+  background-color: #efe0ca;
+  transition: background-color 0.3s;
+}
+
+.toast-card__img {
+  width: 76%;
+  transition: transform 0.3s;
+}
+
+.toast-card__link:hover .toast-card__thumb,
+.toast-card__link:focus-visible .toast-card__thumb {
+  background-color: #e8d3b6;
+}
+
+.toast-card__link:hover .toast-card__img,
+.toast-card__link:focus-visible .toast-card__img {
+  transform: translateY(-8px);
+}
+
+.toast-card__name {
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+}
+
+.toast-card__link:hover .toast-card__name {
+  color: var(--color-point-dark);
+}
+
+.toast-card__ing {
+  margin-bottom: 16px;
+  color: var(--color-text-soft);
+}
+
+/* 가격 / 칼로리 / 재료 수 */
+/* 가격 : 카드 맨 아래 따로 강조 */
+.toast-card__price {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 22px;
+  border-radius: 999px;
+  background-color: var(--color-point);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+}
+
+.toast-card__info {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 2px dashed var(--color-bread);
+}
+
+.toast-card__info dt {
+  color: var(--color-text-soft);
+  font-size: 1rem;
+}
+
+.toast-card__info dd {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+/* 이미지 칸 위 작은 꼬리표 */
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 4px 18px;
+  border-radius: 999px;
+  background-color: var(--color-rose);
+  color: #5a2f3f;
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+}
+
+/* ---------- 6. 상세 주문 페이지 ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 36px 0 0;
+  color: var(--color-text-soft);
+  font-size: 1.0625rem;
+}
+
+.breadcrumb li:not(:last-child)::after {
+  content: ">";
+  margin-left: 10px;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  padding: 40px 0 120px;
+}
+
+/* 6-1. 왼쪽 : 토스트 정보 */
+.detail__info {
+  align-self: start;
+  position: sticky;
+  top: 120px;
+  padding: 44px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.detail__img {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto 28px;
+}
+
+.detail__name {
+  margin-bottom: 6px;
+  color: var(--color-heading);
+  font-size: 2.5rem;
+}
+
+.detail__desc {
+  margin-bottom: 22px;
+  color: var(--color-text-soft);
+}
+
+.detail__info .tag-list {
+  justify-content: center;
+}
+
+/* 가격 강조 박스 */
+.detail__price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding: 18px 28px;
+  border-radius: var(--radius-m);
+  background-color: var(--color-rose-soft);
+  border: 3px solid var(--color-point);
+}
+
+.detail__price-label {
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+}
+
+.detail__price-num {
+  color: var(--color-point-dark);
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  font-weight: 400;
+}
+
+/* 6-2. 오른쪽 : 주문서 */
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-box {
+  margin: 0;
+  padding: 32px 36px;
+  border: 0;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.form-box__title {
+  float: left;          /* legend 기본 위치 해제 */
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-family: var(--font-title);
+  font-size: 1.625rem;
+}
+
+.form-box__title + * {
+  clear: both;
+}
+
+.form-box__guide {
+  margin-bottom: 18px;
+  color: var(--color-text-soft);
+}
+
+/* 추가 재료 : 체크박스 + 라벨 (텍스트 칩) */
+.option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.option__label {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 3px solid var(--color-bread);
+  border-radius: 999px;
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.option__label::before {
+  content: "+ ";
+}
+
+.option__price {
+  opacity: 0.75;   /* 선택되면 흰 글씨를 그대로 따라감 */
+}
+
+.option__label:hover {
+  border-color: var(--color-crust);
+}
+
+/* 입력칸 공통 */
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.field + .field {
+  margin-top: 16px;
+}
+
+.field__label {
+  flex: 0 0 150px;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+.field__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 3px solid var(--color-bread);
+  border-radius: var(--radius-s);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+}
+
+.field__input:focus {
+  border-color: var(--color-crust);
+  outline: none;
+}
+
+/* 편지 소스 선택 (라디오) */
+.sauce-input {
+  position: absolute;
+  opacity: 0;
+}
+
+.sauce-choice {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: calc(50% - 14px);
+  margin-bottom: 12px;
+  padding: 16px 12px 14px;
+  border: 3px solid var(--color-bread);
+  border-radius: var(--radius-m);
+  vertical-align: top;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.sauce-choice + .sauce-input + .sauce-choice {
+  margin-left: 12px;
+}
+
+.sauce-choice__img {
+  width: 140px;
+}
+
+/* 선택한 소스 */
+.sauce-input:checked + .sauce-choice {
+  border-color: var(--color-point);
+  background-color: var(--color-rose-soft);
+}
+
+.sauce-input:focus-visible + .sauce-choice {
+  outline: 3px solid var(--color-choco);
+  outline-offset: 2px;
+}
+
+/* 6-3. 빵 위에 편지 쓰기 (letter-bread.png 위에 입력칸을 겹침) */
+.letter-bread {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 900 / 884;   /* 이미지 비율 유지 */
+  margin: 18px auto 0;
+  padding: 32% 14% 14%;       /* 빵 껍질 안쪽 흰 면에만 글씨가 오도록 */
+  background: url("../images/letter-bread.png") center / contain no-repeat;
+}
+
+.letter-text {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  resize: none;
+  color: var(--color-choco);       /* 기본 : 초콜릿 소스 */
+  font-family: var(--font-title);
+  font-size: 2rem;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.letter-text::placeholder {
+  color: rgba(91, 52, 32, 0.35);
+}
+
+.letter-text:focus {
+  outline: none;
+}
+
+/* 화이트 크림을 고르면 글씨가 크림색으로 바뀜 */
+#sauce-cream:checked ~ .letter-bread .letter-text {
+  color: var(--color-cream);
+  text-shadow:
+    0 0 2px #b98a5a,
+    1px 2px 0 #c99a68;
+}
+
+#sauce-cream:checked ~ .letter-bread .letter-text::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.letter-note {
+  margin-top: 16px;
+  color: var(--color-text-soft);
+  text-align: center;
+}
+
+/* 6-4. 수량 / 추가 재료 선택 상태
+   input은 폼 맨 위에 숨겨 두고, label을 버튼처럼 꾸밉니다.
+   (display: none 이면 카운터가 계산되지 않아서 투명하게만 숨김) */
+.hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qty-list {
+  display: flex;
+  gap: 10px;
+}
+
+.qty-label {
+  padding: 10px 26px;
+  border: 3px solid var(--color-bread);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.qty-label:hover {
+  border-color: var(--color-crust);
+}
+
+/* 선택된 수량과 재료 */
+#qty-1:checked ~ .form-box [for="qty-1"],
+#qty-2:checked ~ .form-box [for="qty-2"],
+#qty-3:checked ~ .form-box [for="qty-3"],
+#add-cheese:checked ~ .form-box [for="add-cheese"],
+#add-egg:checked ~ .form-box [for="add-egg"],
+#add-ham:checked ~ .form-box [for="add-ham"],
+#add-bacon:checked ~ .form-box [for="add-bacon"],
+#add-tomato:checked ~ .form-box [for="add-tomato"],
+#add-jam:checked ~ .form-box [for="add-jam"],
+#add-banana:checked ~ .form-box [for="add-banana"],
+#add-cream:checked ~ .form-box [for="add-cream"],
+#add-choco:checked ~ .form-box [for="add-choco"],
+#add-cabbage:checked ~ .form-box [for="add-cabbage"] {
+  border-color: var(--color-point);
+  background-color: var(--color-point);
+  color: var(--color-white);
+}
+
+/* 키보드로 이동했을 때 테두리 표시 */
+#qty-1:focus-visible ~ .form-box [for="qty-1"],
+#qty-2:focus-visible ~ .form-box [for="qty-2"],
+#qty-3:focus-visible ~ .form-box [for="qty-3"],
+#add-cheese:focus-visible ~ .form-box [for="add-cheese"],
+#add-egg:focus-visible ~ .form-box [for="add-egg"],
+#add-ham:focus-visible ~ .form-box [for="add-ham"],
+#add-bacon:focus-visible ~ .form-box [for="add-bacon"],
+#add-tomato:focus-visible ~ .form-box [for="add-tomato"],
+#add-jam:focus-visible ~ .form-box [for="add-jam"],
+#add-banana:focus-visible ~ .form-box [for="add-banana"],
+#add-cream:focus-visible ~ .form-box [for="add-cream"],
+#add-choco:focus-visible ~ .form-box [for="add-choco"],
+#add-cabbage:focus-visible ~ .form-box [for="add-cabbage"] {
+  outline: 3px solid var(--color-choco);
+  outline-offset: 2px;
+}
+
+/* 6-5. 총 가격 계산 (CSS 카운터)
+   1) 폼에서 total 카운터를 0으로 시작
+   2) 고른 수량에 맞춰 토스트 기본 가격을 더함
+   3) 체크한 재료 가격 × 수량을 더함
+   4) .total__price 앞에 counter(total)로 숫자를 보여줌 */
+.order-form {
+  counter-reset: total;
+}
+
+/* 토스트 기본 가격 × 수량 */
+.order-form--egg > #qty-1:checked { counter-increment: total 4500; }
+.order-form--egg > #qty-2:checked { counter-increment: total 9000; }
+.order-form--egg > #qty-3:checked { counter-increment: total 13500; }
+.order-form--ham-cheese > #qty-1:checked { counter-increment: total 4800; }
+.order-form--ham-cheese > #qty-2:checked { counter-increment: total 9600; }
+.order-form--ham-cheese > #qty-3:checked { counter-increment: total 14400; }
+.order-form--strawberry-jam > #qty-1:checked { counter-increment: total 3800; }
+.order-form--strawberry-jam > #qty-2:checked { counter-increment: total 7600; }
+.order-form--strawberry-jam > #qty-3:checked { counter-increment: total 11400; }
+.order-form--chocolate-banana > #qty-1:checked { counter-increment: total 4500; }
+.order-form--chocolate-banana > #qty-2:checked { counter-increment: total 9000; }
+.order-form--chocolate-banana > #qty-3:checked { counter-increment: total 13500; }
+.order-form--vegetable > #qty-1:checked { counter-increment: total 4300; }
+.order-form--vegetable > #qty-2:checked { counter-increment: total 8600; }
+.order-form--vegetable > #qty-3:checked { counter-increment: total 12900; }
+.order-form--special > #qty-1:checked { counter-increment: total 6500; }
+.order-form--special > #qty-2:checked { counter-increment: total 13000; }
+.order-form--special > #qty-3:checked { counter-increment: total 19500; }
+
+/* 추가 재료 가격 × 수량 */
+#qty-1:checked ~ #add-cheese:checked { counter-increment: total 500; }
+#qty-2:checked ~ #add-cheese:checked { counter-increment: total 1000; }
+#qty-3:checked ~ #add-cheese:checked { counter-increment: total 1500; }
+#qty-1:checked ~ #add-egg:checked { counter-increment: total 700; }
+#qty-2:checked ~ #add-egg:checked { counter-increment: total 1400; }
+#qty-3:checked ~ #add-egg:checked { counter-increment: total 2100; }
+#qty-1:checked ~ #add-ham:checked { counter-increment: total 800; }
+#qty-2:checked ~ #add-ham:checked { counter-increment: total 1600; }
+#qty-3:checked ~ #add-ham:checked { counter-increment: total 2400; }
+#qty-1:checked ~ #add-bacon:checked { counter-increment: total 1000; }
+#qty-2:checked ~ #add-bacon:checked { counter-increment: total 2000; }
+#qty-3:checked ~ #add-bacon:checked { counter-increment: total 3000; }
+#qty-1:checked ~ #add-tomato:checked { counter-increment: total 600; }
+#qty-2:checked ~ #add-tomato:checked { counter-increment: total 1200; }
+#qty-3:checked ~ #add-tomato:checked { counter-increment: total 1800; }
+#qty-1:checked ~ #add-jam:checked { counter-increment: total 500; }
+#qty-2:checked ~ #add-jam:checked { counter-increment: total 1000; }
+#qty-3:checked ~ #add-jam:checked { counter-increment: total 1500; }
+#qty-1:checked ~ #add-banana:checked { counter-increment: total 600; }
+#qty-2:checked ~ #add-banana:checked { counter-increment: total 1200; }
+#qty-3:checked ~ #add-banana:checked { counter-increment: total 1800; }
+#qty-1:checked ~ #add-cream:checked { counter-increment: total 700; }
+#qty-2:checked ~ #add-cream:checked { counter-increment: total 1400; }
+#qty-3:checked ~ #add-cream:checked { counter-increment: total 2100; }
+#qty-1:checked ~ #add-choco:checked { counter-increment: total 500; }
+#qty-2:checked ~ #add-choco:checked { counter-increment: total 1000; }
+#qty-3:checked ~ #add-choco:checked { counter-increment: total 1500; }
+#qty-1:checked ~ #add-cabbage:checked { counter-increment: total 300; }
+#qty-2:checked ~ #add-cabbage:checked { counter-increment: total 600; }
+#qty-3:checked ~ #add-cabbage:checked { counter-increment: total 900; }
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 26px 36px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-choco);
+  color: var(--color-white);
+}
+
+.total__label {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+}
+
+.total__price {
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  color: var(--color-rose);
+}
+
+.total__price::before {
+  content: "총 " counter(total);
+}
+
+/* 주문 버튼 영역 */
+.form-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.form-actions .btn {
+  flex: 1;
+  text-align: center;
+}
+
+/* ---------- 7. 주문 완료 모달 (:target) ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(58, 36, 50, 0.55);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* 주소 끝이 #order-complete 일 때 모달 표시 */
+.modal:target {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 40px 44px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-bg);
+  text-align: center;
+  transform: translateY(30px);
+  transition: transform 0.3s;
+}
+
+.modal:target .modal__box {
+  transform: translateY(0);
+}
+
+.modal__img {
+  width: 180px;
+  margin: 0 auto 20px;
+}
+
+.modal__title {
+  margin-bottom: 12px;
+  color: var(--color-heading);
+  font-size: 2.25rem;
+}
+
+.modal__desc {
+  margin-bottom: 32px;
+  font-size: 1.1875rem;
+}
+
+.modal__btns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- 7-1. 배송 조회 페이지 (delivery.html) ---------- */
+.delivery {
+  padding-bottom: 120px;
+}
+
+/* 배송 애니메이션 전체 시간 (지도, 상태 글자, 진행 단계가 함께 맞춰 움직임) */
+:root {
+  --trip: 20s;
+}
+
+/* 상태 요약 카드 */
+.track-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 32px;
+  padding: 40px 48px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.track-status__state,
+.track-status__eta {
+  display: grid;   /* 두 문구를 같은 칸에 겹쳐 두고 번갈아 보여줌 */
+}
+
+.state,
+.eta {
+  grid-area: 1 / 1;
+}
+
+.track-status__state {
+  margin-bottom: 8px;
+  font-family: var(--font-title);
+  font-size: 2.75rem;
+  color: var(--color-point-dark);
+}
+
+.track-status__eta {
+  font-size: 1.375rem;
+}
+
+.track-status__eta strong {
+  font-family: var(--font-title);
+  font-weight: 400;
+  color: var(--color-choco);
+}
+
+.state--moving,
+.eta--moving {
+  animation: hide-on-arrive var(--trip) linear forwards;
+}
+
+.state--done,
+.eta--done {
+  visibility: hidden;
+  animation: show-on-arrive var(--trip) linear forwards;
+}
+
+.state--done {
+  color: var(--color-green);
+}
+
+@keyframes hide-on-arrive {
+  0%, 79% { visibility: visible; }
+  80%, 100% { visibility: hidden; }
+}
+
+@keyframes show-on-arrive {
+  0%, 79% { visibility: hidden; }
+  80%, 100% { visibility: visible; }
+}
+
+.track-status__info {
+  margin: 0;
+  padding-left: 40px;
+  border-left: 3px dashed var(--color-bread);
+}
+
+.track-status__info div {
+  display: flex;
+  gap: 16px;
+}
+
+.track-status__info dt {
+  flex: 0 0 90px;
+  color: var(--color-text-soft);
+}
+
+.track-status__info dd {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+/* 진행 단계 : 점과 선 */
+.track-steps {
+  margin-bottom: 32px;
+  padding: 40px 32px 32px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.track-steps__list {
+  display: flex;
+}
+
+.track-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 앞 단계와 이어지는 선 */
+.track-step:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--color-bread);
+}
+
+.track-step__dot {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border: 6px solid var(--color-bread);
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.track-step__name {
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+}
+
+.track-step__time {
+  color: var(--color-text-soft);
+  font-size: 1rem;
+}
+
+/* 끝난 단계 */
+.track-step.is-done .track-step__dot,
+.track-step.is-now .track-step__dot {
+  border-color: var(--color-point);
+  background-color: var(--color-point);
+}
+
+.track-step.is-done::before,
+.track-step.is-now::before {
+  background-color: var(--color-point);
+}
+
+/* 지금 진행 중인 단계 : 반짝이는 링 */
+.track-step.is-now .track-step__dot {
+  animation: pulse 1.2s ease-out infinite;
+}
+
+.track-step.is-now .track-step__name {
+  color: var(--color-point-dark);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(138, 90, 120, 0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(138, 90, 120, 0); }
+}
+
+/* 마지막 단계 : 토토가 도착하면 색이 채워짐 */
+.track-step.is-last::before,
+.track-step.is-last .track-step__dot {
+  animation: fill-on-arrive var(--trip) linear forwards;
+}
+
+@keyframes fill-on-arrive {
+  0%, 79% { background-color: var(--color-bread); border-color: var(--color-bread); }
+  80%, 100% { background-color: var(--color-green); border-color: var(--color-green); }
+}
+
+/* 지도 */
+.track-map {
+  margin-bottom: 48px;
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid var(--color-white);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+}
+
+.map__bg {
+  width: 100%;
+}
+
+/* 장소 이름표 */
+.map__pin {
+  position: absolute;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background-color: var(--color-choco);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  transform: translateX(-50%);
+}
+
+.map__pin--shop {
+  left: 11%;
+  top: 56%;
+}
+
+.map__pin--home {
+  left: 75%;
+  top: 15%;
+}
+
+/* 움직이는 토토 : 발끝이 길 위에 오도록 기준점을 아래 가운데로 */
+.map__toto {
+  position: absolute;
+  left: 22%;
+  top: 80%;
+  width: 8%;
+  transform: translate(-50%, -92%);
+  animation: deliver var(--trip) linear forwards;
+}
+
+/* 걸을 때 통통 튀는 느낌 (0.4초 × 50번 = 20초 동안) */
+.map__toto img {
+  animation: walk 0.4s ease-in-out 50 alternate;
+}
+
+@keyframes walk {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8%); }
+}
+
+/* 길을 따라 찍은 지점들 (지도 크기에 대한 %) */
+@keyframes deliver {
+  0% { left: 22%; top: 80%; }
+  6% { left: 28%; top: 77%; }
+  13% { left: 33%; top: 71%; }
+  18% { left: 36%; top: 63%; }
+  24% { left: 37.5%; top: 54%; }
+  29% { left: 40%; top: 46%; }
+  35% { left: 45%; top: 41.5%; }
+  42% { left: 52%; top: 39.5%; }
+  52% { left: 62%; top: 38.5%; }
+  63% { left: 72%; top: 37.5%; }
+  71% { left: 80%; top: 35.5%; }
+  77% { left: 85%; top: 31%; }
+  80%, 100% { left: 86.5%; top: 26%; }
+}
+
+.track-map__note {
+  margin-top: 14px;
+  color: var(--color-text-soft);
+  text-align: center;
+}
+
+.delivery__btns {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ---------- 7-2. 장바구니 (선택 창, 담기 모션, cart.html) ---------- */
+
+/* 창 닫기 버튼 */
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  color: var(--color-text-soft);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.modal__close:hover {
+  color: var(--color-point);
+}
+
+/* 장바구니로 날아가는 토스트
+   화면 가운데 → 오른쪽 위 메뉴의 "장바구니" 자리로 작아지며 이동 */
+.fly-toast {
+  position: fixed;
+  left: 50%;
+  top: 45%;
+  z-index: 2;
+  width: 260px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.modal--added:target .fly-toast {
+  animation: fly-to-cart 1s ease-in forwards;
+}
+
+@keyframes fly-to-cart {
+  0% {
+    left: 50%;
+    top: 45%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    left: min(calc(50% + 530px), calc(100% - 80px));
+    top: 44px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.12);
+  }
+}
+
+/* 토스트가 날아간 뒤 안내 문구가 나타남 */
+.modal--added .added {
+  opacity: 0;
+}
+
+.modal--added:target .added {
+  animation: appear 0.4s 0.9s ease-out forwards;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.added__icon {
+  margin-bottom: 6px;
+  font-size: 3.5rem;
+}
+
+/* 장바구니 페이지 */
+.cart {
+  padding-bottom: 120px;
+}
+
+.cart__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: 40px;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cart-item {
+  position: relative;
+  scroll-margin-top: 400px;   /* 주소로 이동해도 화면이 제목부터 보이게 */
+  gap: 36px;
+  padding: 28px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+/* 왼쪽 : 상품 이미지 */
+.cart-item__thumb {
+  flex: 0 0 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-m);
+  background-color: #efe0ca;
+}
+
+.cart-item__img {
+  width: 200px;
+  padding: 0 9% 22%;
+  background: url("../images/plate.png") center bottom / 100% auto no-repeat;
+}
+
+/* 오른쪽 : 이름, 정보, 수량, 가격 */
+.cart-item__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item__name {
+  margin-bottom: 12px;
+  color: var(--color-heading);
+  font-size: 1.875rem;
+}
+
+.cart-item__info {
+  margin: 0 0 18px;
+}
+
+.cart-item__info div {
+  display: flex;
+  gap: 16px;
+}
+
+.cart-item__info dt {
+  flex: 0 0 100px;
+  color: var(--color-text-soft);
+}
+
+.cart-item__info dd {
+  margin: 0;
+}
+
+.cart-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 2px dashed var(--color-bread);
+}
+
+.cart-item__qty {
+  font-size: 1.25rem;
+}
+
+.cart-item__qty strong {
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
+.cart-item__price {
+  color: #d9577f;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+}
+
+/* 상품 삭제 버튼 */
+.cart-item__remove {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  padding: 4px 16px;
+  border: 2px solid var(--color-bread);
+  border-radius: 999px;
+  color: var(--color-text-soft);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.cart-item__remove:hover {
+  border-color: var(--color-point);
+  background-color: var(--color-point);
+  color: var(--color-white);
+}
+
+/* 장바구니 상품은 기본으로 숨기고, 주소(#item-토스트)가 가리키는 상품만 보여줌 */
+.cart-item {
+  display: none;
+}
+
+.cart-item:target {
+  display: flex;
+}
+
+/* 빈 장바구니 안내 : 보이는 상품이 있으면 숨김 */
+.cart-empty {
+  padding: 60px 28px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+.cart-empty p {
+  margin-bottom: 20px;
+}
+
+.cart-item:target ~ .cart-empty {
+  display: none;
+}
+
+/* 결제 금액 계산 (CSS 카운터)
+   화면에 보이는 상품만 금액과 수량이 더해짐 (display: none 은 계산에서 빠짐) */
+.cart__layout {
+  scroll-margin-top: 400px;
+  counter-reset: total qty;
+}
+
+#item-egg { counter-increment: total 4500 qty 1; }
+#item-ham-cheese { counter-increment: total 4800 qty 1; }
+#item-strawberry-jam { counter-increment: total 3800 qty 1; }
+#item-chocolate-banana { counter-increment: total 4500 qty 1; }
+#item-vegetable { counter-increment: total 4300 qty 1; }
+#item-special { counter-increment: total 6500 qty 1; }
+
+.sum-qty::before {
+  content: counter(qty);
+}
+
+.sum-total::before {
+  content: counter(total);
+}
+
+/* 결제 금액 요약 (스크롤해도 따라옴) */
+.cart-summary {
+  position: sticky;
+  top: 120px;
+  min-width: 0;          /* 내용이 상자 밖으로 넘치지 않게 */
+  padding: 36px 28px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.cart-summary__title {
+  margin-bottom: 18px;
+  font-size: 1.75rem;
+}
+
+.cart-summary__list {
+  margin: 0;
+}
+
+.cart-summary__list div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.cart-summary__list dd {
+  margin: 0;
+}
+
+.cart-summary__total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 24px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--color-bread);
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+}
+
+.cart-summary__total strong {
+  color: var(--color-heading);
+  font-size: 1.875rem;
+  font-weight: 400;
+}
+
+.cart-summary__btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+  text-align: center;
+}
+
+/* 흰 상자 위에서도 잘 보이도록 테두리와 연분홍 바탕 */
+.cart-summary .btn--line {
+  border: 3px solid var(--color-point);
+  background-color: var(--color-rose-soft);
+  box-shadow: 0 6px 0 var(--color-point-dark);
+  color: var(--color-point-dark);
+}
+
+/* ---------- 8. 푸터 ---------- */
+.footer {
+  padding: 64px 0 48px;
+  background-color: #4a3040;   /* 진한 자두색 */
+  color: #f3e6ea;
+}
+
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer__en {
+  margin-left: 8px;
+  color: var(--color-rose);
+  font-size: 1.125rem;
+}
+
+.footer__logo {
+  margin-bottom: 8px;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  color: var(--color-white);
+}
+
+.footer__menu {
+  display: flex;
+  gap: 28px;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+.footer__menu a:hover {
+  color: var(--color-rose);
+}
+
+.footer__info {
+  padding-top: 28px;
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 1.9;
+}
+
+.footer__copy {
+  margin-top: 14px;
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+/* ---------- 9. 반응형 ---------- */
+
+/* 태블릿 / 작은 노트북 */
+@media (max-width: 1024px) {
+  .hero { height: 560px; }
+  .hero__title { font-size: 3rem; }
+
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 48px; }
+  .step::after { display: none; }
+
+  .toast-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-board { padding: 160px 90px 170px; }
+  .menu-list { grid-template-columns: repeat(2, 1fr); }
+  .menu-item:not(:nth-child(3n)) { border-right: 0; }
+  .menu-item:nth-child(odd) { border-right: 3px dotted var(--color-rose); }
+  .menu-item:nth-child(n + 3) { border-top: 3px dotted var(--color-rose); padding-top: 40px; }
+
+  .ingredient { flex-direction: column; }
+  .ingredient__visual { flex-basis: auto; width: 320px; }
+  .ingredient__list { width: 100%; }
+
+  .detail { grid-template-columns: 1fr; }
+  .cart__layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
+  .detail__info { position: static; }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .inner { padding: 0 20px; }
+  .section { padding: 72px 0; }
+
+  .header__inner { flex-direction: column; height: auto; padding: 12px 20px; gap: 6px; }
+  .logo { font-size: 1.5rem; }
+  .logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo__en {
+  color: var(--color-point);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.logo__img { width: 44px; }
+  .gnb__link { padding: 6px 16px; font-size: 1.125rem; }
+
+  .hero { height: 520px; }
+  .kitchen-banner { height: 300px; }
+  .hero::after { background: rgba(58, 36, 50, 0.6); }
+  .hero__title { font-size: 2.375rem; }
+  .hero__toto { width: 100px; }
+
+  .section-head__title,
+  .menu-headline { font-size: 2.125rem; }
+
+  .steps,
+  .menu-list,
+  .toast-grid,
+  .sauce-intro { grid-template-columns: 1fr; }
+  .menu-board { padding: 120px 40px 130px; }
+  .menu-item:nth-child(odd) { border-right: 0; }
+  .menu-item:nth-child(n + 2) { border-top: 3px dotted var(--color-rose); }
+
+  .ingredient__list,
+  .ingredient-more .ingredient__list { grid-template-columns: repeat(2, 1fr); }
+
+  .ingredient__visual { width: 100%; max-width: 320px; }
+
+  .detail__info,
+  .form-box { padding: 28px 22px; }
+  .detail__img { max-width: 300px; }
+
+  .field__label { flex-basis: 100%; }
+  .letter-text { font-size: 1.5rem; }
+  .sauce-choice__img { width: 100px; }
+  .form-actions { flex-direction: column; }
+  .envelope { transform: scale(0.7); transform-origin: center top; height: 460px; }
+  .cart-item { flex-direction: column; }
+  .cart-item__thumb { flex-basis: auto; }
+
+  .footer__top { flex-direction: column; }
+
+  .track-status { flex-direction: column; align-items: flex-start; padding: 28px 22px; }
+  .track-status__info { padding: 20px 0 0; border-left: 0; border-top: 3px dashed var(--color-bread); }
+  .track-step__name { font-size: 1rem; }
+  .map__pin { font-size: 1rem; padding: 4px 10px; }
+  .footer__menu { flex-wrap: wrap; }
+}
